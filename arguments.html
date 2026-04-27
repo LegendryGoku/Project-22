@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sum of Arguments Project</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            background: #007BFF;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sum of Arguments & Trigonometry</h1>
+
+    <!-- Input for numbers -->
+    <input type="text" id="numbers" placeholder="Enter numbers (e.g. 1,2,3)">
+    <br>
+
+    <!-- Input for angle -->
+    <input type="number" id="angle" placeholder="Enter angle in degrees">
+    <br>
+
+    <button onclick="calculateSum()">Sum of Arguments</button>
+    <button onclick="showTrig()">Show Trigonometric Values</button>
+
+    <div id="output"></div>
+
+    <script>
+        // Function to calculate sum using arguments
+        function sumArguments() {
+            let sum = 0;
+
+            for (let i = 0; i < arguments.length; i++) {
+                sum += Number(arguments[i]);
+            }
+
+            return sum;
+        }
+
+        // Function to handle sum button
+        function calculateSum() {
+            let input = document.getElementById("numbers").value;
+            let arr = input.split(",");
+
+            let result = sumArguments(...arr);
+
+            document.getElementById("output").innerHTML =
+                "Sum = " + result;
+        }
+
+        // Function to show trigonometric values
+        function showTrig() {
+            let angle = document.getElementById("angle").value;
+
+            // Convert degree to radians
+            let rad = angle * (Math.PI / 180);
+
+            // Object storing trig values
+            let trig = {
+                sine: Math.sin(rad).toFixed(2),
+                cosine: Math.cos(rad).toFixed(2),
+                tangent: Math.tan(rad).toFixed(2)
+            };
+
+            document.getElementById("output").innerHTML =
+                "Sin: " + trig.sine + "<br>" +
+                "Cos: " + trig.cosine + "<br>" +
+                "Tan: " + trig.tangent;
+        }
+    </script>
+
+</body>
+</html>
